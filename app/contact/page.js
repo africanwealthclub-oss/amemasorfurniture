@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Icon, I, WhatsAppIcon } from '@/components/Icons';
 import { BIZ, PRODUCTS, waLink } from '@/lib/data';
+import { DeliveryBand, Faq } from '@/components/Sections';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', item: 'Built-in Wardrobes', details: '' });
@@ -74,6 +75,38 @@ export default function Contact() {
           </div>
         </div>
       </section>
+
+      <section className="band-deep">
+        <div className="wrap">
+          <p className="eyebrow">Before you message</p>
+          <h2 className="section-title">What helps us quote you faster</h2>
+          <div className="steps">
+            <div className="step">
+              <div className="step-num">1</div>
+              <h3>Measurements</h3>
+              <p>Wall width and ceiling height for wardrobes, room size for beds and TV stands — rough numbers are fine to start.</p>
+            </div>
+            <div className="step">
+              <div className="step-num">2</div>
+              <h3>A style photo</h3>
+              <p>Any photo of the look you want helps us match finishes, handles and layout to your taste.</p>
+            </div>
+            <div className="step">
+              <div className="step-num">3</div>
+              <h3>Your town</h3>
+              <p>We deliver across Ghana from Takoradi — your town lets us include delivery in your quote.</p>
+            </div>
+            <div className="step">
+              <div className="step-num">4</div>
+              <h3>Your finish</h3>
+              <p>Gloss, matte or wood-grain, mirrored or panelled doors — tell us the feeling you want for the room.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <DeliveryBand />
+      <Faq title="Contact questions" />
     </>
   );
 }

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Photo from '@/components/Photo';
 import { Icon, I, WhatsAppIcon } from '@/components/Icons';
 import { BIZ, PRODUCTS, waLink } from '@/lib/data';
+import { CtaBand, DeliveryBand, Faq, FeaturedWork, HowOrdering, Materials, WhyUs } from '@/components/Sections';
 
 export default function Home() {
   return (
@@ -94,43 +95,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band-deep">
-        <div className="wrap">
-          <p className="eyebrow">How ordering works</p>
-          <h2 className="section-title">From WhatsApp message to fitted furniture</h2>
-          <div className="steps">
-            <div className="step">
-              <div className="step-num">1</div>
-              <h3>Tell us what you need</h3>
-              <p>Message us on WhatsApp with the item, your room measurements if you have them, and any photo of the style you like.</p>
-            </div>
-            <div className="step">
-              <div className="step-num">2</div>
-              <h3>Get your quote</h3>
-              <p>We price your exact job — size, materials and finish — and agree the design with you before any work starts.</p>
-            </div>
-            <div className="step">
-              <div className="step-num">3</div>
-              <h3>We build it</h3>
-              <p>Your furniture is built to measure in our Takoradi workshop, finished clean and checked before it leaves.</p>
-            </div>
-            <div className="step">
-              <div className="step-num">4</div>
-              <h3>Delivery &amp; fitting</h3>
-              <p>We deliver across Ghana, and built-in pieces are fitted in your home so everything sits exactly right.</p>
-            </div>
-          </div>
-          <div style={{ marginTop: 36, display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-            <a className="btn btn-wa" target="_blank" rel="noreferrer"
-              href={waLink('Hello Amemasor Furniture Works, I would like to start an order. Here is what I need:')}>
-              <WhatsAppIcon size={19} /> Start your order
-            </a>
-            <a className="btn btn-outline" href={BIZ.phoneHref}>
-              <Icon d={I.phone} size={17} /> Call {BIZ.phoneDisplay}
-            </a>
-          </div>
-        </div>
-      </section>
+      <FeaturedWork />
+      <WhyUs />
+      <Materials />
+      <HowOrdering />
+      <DeliveryBand />
+      <Faq />
+      <CtaBand />
     </>
   );
 }

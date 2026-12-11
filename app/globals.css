@@ -181,3 +181,23 @@ section { padding: 64px 0; }
   box-shadow: 0 6px 18px rgba(26, 23, 20, .35);
 }
 .wa-float:hover { background: #178a44; }
+
+/* Added sections — flat colours only */
+.btn-outline-light { border-color: var(--cream); color: var(--cream); }
+.btn-outline-light:hover { background: var(--cream); color: var(--charcoal); }
+.card-features { list-style: none; display: grid; gap: 4px; }
+.card-features li { font-size: 14px; color: var(--muted); padding-left: 18px; position: relative; }
+.card-features li::before { content: '◆'; position: absolute; left: 0; color: var(--brass); font-size: 10px; top: 5px; }
+.material-list { display: grid; gap: 18px; margin-top: 24px; }
+.material-item { border-left: 4px solid var(--brass); background: var(--white); border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 20px; }
+.material-item h3 { font-size: 18px; margin-bottom: 4px; }
+.material-item p { color: var(--muted); font-size: 15px; }
+.delivery-band { display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+.faq-wrap { max-width: 820px; }
+.faq-list { display: grid; gap: 12px; margin-top: 28px; }
+.faq-item { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--brass); padding: 18px 22px; }
+.faq-item summary { cursor: pointer; font-weight: 600; color: var(--charcoal); font-size: 16.5px; }
+.faq-item p { color: var(--muted); margin-top: 10px; font-size: 15.5px; }
+.thumb-btn { background: none; border: none; padding: 0; cursor: pointer; display: block; width: 100%; }
+.thumb-btn .photo { height: 110px; border: 3px solid transparent; }
+.thumb-btn .photo.active { border-color: var(--brass); }

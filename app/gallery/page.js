@@ -1,6 +1,7 @@
 import Photo from '@/components/Photo';
+import { CtaBand } from '@/components/Sections';
 import { WhatsAppIcon } from '@/components/Icons';
-import { BIZ, GALLERY, waLink } from '@/lib/data';
+import { BIZ, GALLERY_GROUPS, waLink } from '@/lib/data';
 
 export const metadata = { title: 'Gallery — Amemasor Furniture Works' };
 
@@ -17,18 +18,27 @@ export default function Gallery() {
           </p>
         </div>
       </div>
+
+      {GALLERY_GROUPS.map((group, gi) => (
+        <section key={group.title} className={gi % 2 === 1 ? 'band-deep' : ''}>
+          <div className="wrap">
+            <p className="eyebrow">Gallery</p>
+            <h2 className="section-title">{group.title}</h2>
+            <div className="gallery-grid" style={{ marginTop: 28 }}>
+              {group.items.map((g) => (
+                <figure className="gallery-item" key={g.photo + g.label}>
+                  <Photo name={g.photo} alt={g.label} />
+                  <figcaption>{g.label} — sample photo, our work photos go here</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+
       <section>
         <div className="wrap">
-          <div className="gallery-grid">
-            {GALLERY.map((g) => (
-              <figure className="gallery-item" key={g.photo + g.label}>
-                <Photo name={g.photo} alt={g.label} />
-                <figcaption>{g.label} — sample photo, our work photos go here</figcaption>
-              </figure>
-            ))}
-          </div>
-
-          <div className="form-card" style={{ marginTop: 44, textAlign: 'center' }}>
+          <div className="form-card" style={{ textAlign: 'center' }}>
             <h2 className="section-title" style={{ fontSize: 28 }}>See our real work</h2>
             <p className="lead" style={{ margin: '0 auto 22px' }}>
               Watch the floor-to-ceiling built-in wardrobe we built and fitted, filmed in
@@ -44,6 +54,8 @@ export default function Gallery() {
           </div>
         </div>
       </section>
+
+      <CtaBand heading="Seen a style you like?" />
     </>
   );
 }

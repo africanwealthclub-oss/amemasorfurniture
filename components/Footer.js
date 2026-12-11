@@ -29,7 +29,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Amemasor Furniture Works, Takoradi.</span>
+          <span>© 2026 Amemasor Furniture Works, Takoradi.</span>
           <span>Preview website — sample photos shown until our own work photos are added.</span>
         </div>
       </div>

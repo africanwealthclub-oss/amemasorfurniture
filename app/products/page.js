@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import Photo from '@/components/Photo';
-import { PRODUCTS, waLink } from '@/lib/data';
+import { BIZ, PRODUCTS, waLink } from '@/lib/data';
+import { CtaBand, Faq, HowOrdering } from '@/components/Sections';
+import { WhatsAppIcon } from '@/components/Icons';
 
 export const metadata = { title: 'Products — Amemasor Furniture Works' };
 
@@ -27,6 +29,9 @@ export default function Products() {
                 <div className="card-body">
                   <h3>{p.name}</h3>
                   <p>{p.short}</p>
+                  <ul className="card-features">
+                    {p.features.slice(0, 3).map((f) => <li key={f}>{f}</li>)}
+                  </ul>
                   <span className="price-line">Price on enquiry</span>
                   <div className="card-actions">
                     <Link className="btn btn-dark" href={`/products/${p.slug}`}>View details</Link>
@@ -48,6 +53,28 @@ export default function Products() {
           </p>
         </div>
       </section>
+
+      <section className="band-dark">
+        <div className="wrap delivery-band">
+          <div>
+            <p className="eyebrow" style={{ color: 'var(--brass)' }}>Custom orders</p>
+            <h2 className="section-title">Have something else in mind?</h2>
+            <p className="proof-note" style={{ maxWidth: 620 }}>
+              Send us a photo of what you want on WhatsApp. If it is woodwork, we will
+              tell you honestly whether we can build it, and quote it for your space.
+              Based in {BIZ.city}, delivery across Ghana.
+            </p>
+          </div>
+          <a className="btn btn-wa" target="_blank" rel="noreferrer"
+            href={waLink('Hello Amemasor Furniture Works, I have a furniture idea I would like you to build. I will send a photo.')}>
+            <WhatsAppIcon size={19} /> Send a photo
+          </a>
+        </div>
+      </section>
+
+      <HowOrdering />
+      <Faq title="Ordering questions" />
+      <CtaBand heading="Tell us what you need built" />
     </>
   );
 }

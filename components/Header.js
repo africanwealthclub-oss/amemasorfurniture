@@ -3,13 +3,13 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Icon, I, WhatsAppIcon } from './Icons';
 import { waLink } from '@/lib/data';
-import { LOGO } from '@/lib/logo';
+import { LOGO_URL } from '@/lib/assets';
 
 // Client logo: horizontal lockup on white header, on-dark version in footer.
 export function Logo({ footer = false }) {
   return footer
-    ? <img src={LOGO.onDark} alt="Amemasor Furniture Works" className="logo-img-footer" />
-    : <img src={LOGO.horizontal} alt="Amemasor Furniture Works" className="logo-img-header" />;
+    ? <img src={LOGO_URL.onDark} alt="Amemasor Furniture Works" className="logo-img-footer" />
+    : <img src={LOGO_URL.horizontal} alt="Amemasor Furniture Works" className="logo-img-header" />;
 }
 
 const NAV = [

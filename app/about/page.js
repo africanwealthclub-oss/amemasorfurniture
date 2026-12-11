@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import Photo from '@/components/Photo';
 import { Icon, I, WhatsAppIcon } from '@/components/Icons';
-import { BIZ, waLink } from '@/lib/data';
+import { BIZ, PRODUCTS, waLink } from '@/lib/data';
+import { CtaBand, DeliveryBand, HowOrdering, Materials } from '@/components/Sections';
 
 export const metadata = { title: 'About — Amemasor Furniture Works' };
 
@@ -76,6 +77,48 @@ export default function About() {
           </p>
         </div>
       </section>
+
+      <section>
+        <div className="wrap">
+          <p className="eyebrow">What we make</p>
+          <h2 className="section-title">Our collections</h2>
+          <div className="grid grid-3" style={{ marginTop: 30 }}>
+            {PRODUCTS.map((p) => (
+              <article className="card" key={p.slug}>
+                <Photo name={p.photo} alt={p.name} />
+                <div className="card-body">
+                  <h3>{p.name}</h3>
+                  <p>{p.short}</p>
+                  <span className="price-line">Price on enquiry</span>
+                  <div className="card-actions">
+                    <Link className="btn btn-dark" href={`/products/${p.slug}`}>View details</Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+            <article className="card" style={{ background: 'var(--charcoal)', borderColor: 'var(--charcoal)' }}>
+              <div className="card-body" style={{ justifyContent: 'center', padding: 30 }}>
+                <h3 style={{ color: 'var(--white)' }}>Custom work</h3>
+                <p style={{ color: '#d9cfc0' }}>
+                  Have a photo of what you want? Send it on WhatsApp and we will tell
+                  you honestly whether we can build it.
+                </p>
+                <div className="card-actions">
+                  <a className="btn btn-wa" target="_blank" rel="noreferrer"
+                    href={waLink('Hello Amemasor Furniture Works, I have a furniture idea I would like you to build. I will send a photo.')}>
+                    <WhatsAppIcon size={17} /> Send a photo
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <Materials />
+      <HowOrdering />
+      <DeliveryBand />
+      <CtaBand heading="Visit us on WhatsApp" />
     </>
   );
 }

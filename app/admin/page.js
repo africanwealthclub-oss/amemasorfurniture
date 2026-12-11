@@ -4,7 +4,7 @@ import './admin.css';
 import { Icon, I } from '@/components/Icons';
 import Photo from '@/components/Photo';
 import { BIZ, PRODUCTS, GALLERY } from '@/lib/data';
-import { LOGO } from '@/lib/logo';
+import { LOGO_URL } from '@/lib/assets';
 
 const DEMO_USER = 'amemasor';
 const DEMO_PASS = 'amemasor-demo-2026';
@@ -36,20 +36,31 @@ export default function Admin() {
   const [state, setState] = useState(null);
 
   useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
-      if (saved) { setState(saved); return; }
-    } catch (e) { /* fresh seed below */ }
-    setState({
+    const seed = {
       products: PRODUCTS.map((p) => ({ slug: p.slug, name: p.name, photo: p.photo, status: 'live' })),
       enquiries: SEED_ENQUIRIES,
       gallery: GALLERY.map((g, i) => ({ id: i + 1, photo: g.photo, label: g.label, visible: true })),
       settings: { name: BIZ.name, city: BIZ.city, phone: BIZ.phoneDisplay, whatsapp: BIZ.whatsapp },
-    });
+    };
+    try {
+      const saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+      // Merge over the seed so stale/corrupt saved state can never crash the admin.
+      if (saved && typeof saved === 'object') {
+        setState({
+          products: Array.isArray(saved.products) && saved.products.length ? saved.products : seed.products,
+          enquiries: Array.isArray(saved.enquiries) ? saved.enquiries : seed.enquiries,
+          gallery: Array.isArray(saved.gallery) && saved.gallery.length ? saved.gallery : seed.gallery,
+          settings: { ...seed.settings, ...(saved.settings || {}) },
+        });
+        return;
+      }
+    } catch (e) { /* fresh seed below */ }
+    setState(seed);
   }, []);
 
   useEffect(() => {
-    if (state) localStorage.setItem(LS_KEY, JSON.stringify(state));
+    if (!state) return;
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable — demo still works */ }
   }, [state]);
 
   if (!authed) {
@@ -60,7 +71,7 @@ export default function Admin() {
           if (user.trim() === DEMO_USER && pass === DEMO_PASS) setAuthed(true);
           else setError('Wrong username or password. Demo details are pre-filled — just press Sign in.');
         }}>
-          <img src={LOGO.primary} alt="Amemasor Furniture Works" className="login-logo" />
+          <img src={LOGO_URL.primary} alt="Amemasor Furniture Works" className="login-logo" />
           <h1 className="serif">Admin sign in</h1>
           <p className="sub">Manage products, enquiries and gallery.</p>
           {error && <div className="login-error">{error}</div>}
@@ -90,7 +101,7 @@ export default function Admin() {
     <div className="admin-shell">
       <aside className="admin-sidebar">
         <div className="admin-brand">
-          <img src={LOGO.onDark} alt="Amemasor Furniture Works" />
+          <img src={LOGO_URL.onDark} alt="Amemasor Furniture Works" />
         </div>
         <nav className="admin-nav" aria-label="Admin">
           {NAV.map(([key, label, icon]) => (
